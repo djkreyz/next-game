@@ -8,15 +8,14 @@ public class YesButton : MonoBehaviour
     public void OnButtonPressed()
     {
         rightAnswer.CompareBodyParts();
-        
+
         if (isItWrong == rightAnswer.whatIsRightAnswer)
         {
-            Debug.Log("NE GANDON");
+            Debug.Log("NE GANDON, PROPUSTIT");
         }
         else
         {
-            Debug.Log("GANDON");
+            Debug.Log("GANDON, TI LOH, CHTO PROPUSTIL EGO");
         }
     }
-
 }

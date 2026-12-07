@@ -39,12 +39,12 @@ public class SpawnWorker : MonoBehaviour
         if (isCorrect)
         {
             score += pointsForCorrect;
-            Debug.Log($"Верно! {score}");
+            Debug.Log($"NICE! {score}");
         }
         else
         {
             score -= pointsForIncorrect;
-            Debug.Log($"Ошибка! {score}");
+            Debug.Log($"WRONG! {score}");
         }
 
         StartCoroutine(ReplaceWorker());

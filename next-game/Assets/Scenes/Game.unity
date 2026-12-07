@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 15991627}
   - component: {fileID: 15991628}
+  - component: {fileID: 15991629}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -181,6 +182,18 @@ MonoBehaviour:
   hatRandom:
   - {fileID: 1863667912023999012, guid: 99174353919704344b03fe4957685605, type: 3}
   - {fileID: 1863667912023999012, guid: a01d33244958eff49bf53a1f89ab0c49, type: 3}
+--- !u!114 &15991629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15991626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2bd878b9197afa4cb8c11992e643c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RightAnswer
 --- !u!1 &45237734
 GameObject:
   m_ObjectHideFlags: 0

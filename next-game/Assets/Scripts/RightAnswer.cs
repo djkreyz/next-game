@@ -4,6 +4,7 @@ public class RightAnswer : MonoBehaviour
 {
     [SerializeField] Worker currentWorker;
     [SerializeField] GuideBook guideBook;
+
     public bool whatIsRightAnswer;
 
     public void SetCurrentWorker(Worker worker)
@@ -13,13 +14,12 @@ public class RightAnswer : MonoBehaviour
 
     public void CompareBodyParts()
     {
-        if (currentWorker.eyeLeftCurrent == guideBook.eyeLeftWrong)
-        {
-            whatIsRightAnswer = true;
-        }
-        else
-        {
-            whatIsRightAnswer = false;
-        }
+        whatIsRightAnswer =
+            currentWorker.eyeLeftCurrent  == guideBook.eyeLeftWrong  ||
+            currentWorker.eyeRightCurrent == guideBook.eyeRightWrong ||
+            currentWorker.earLeftCurrent  == guideBook.earLeftWrong  ||
+            currentWorker.earRightCurrent == guideBook.earRightWrong ||
+            currentWorker.mouthCurrent    == guideBook.mouthWrong    ||
+            currentWorker.hatCurrent      == guideBook.hatWrong;
     }
 }

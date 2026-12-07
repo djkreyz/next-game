@@ -128,6 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 15991627}
+  - component: {fileID: 15991628}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -150,6 +151,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &15991628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15991626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28aaf62a0c7bb944e9a8218337e5b1cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuideBook
+  eyeLeftRandom:
+  - {fileID: 2036309994789789584, guid: eb578cbe51199d849a03174eda9ed0bd, type: 3}
+  - {fileID: 2036309994789789584, guid: 1b6884e1c92760445af2540a51e382c5, type: 3}
+  eyeRightRandom:
+  - {fileID: 2036309994789789584, guid: eb578cbe51199d849a03174eda9ed0bd, type: 3}
+  - {fileID: 2036309994789789584, guid: 1b6884e1c92760445af2540a51e382c5, type: 3}
+  earLeftRandom:
+  - {fileID: 1588824516524606530, guid: e6c40e2014c4e3f41b773c448de84eec, type: 3}
+  - {fileID: 1588824516524606530, guid: 25612cd11ae0d304783bcd824a6eb549, type: 3}
+  earRightRandom:
+  - {fileID: 1588824516524606530, guid: e6c40e2014c4e3f41b773c448de84eec, type: 3}
+  - {fileID: 1588824516524606530, guid: 25612cd11ae0d304783bcd824a6eb549, type: 3}
+  mouthRandom:
+  - {fileID: 1899090044328652765, guid: 0c56a00f5d033fd47a86047db9ce7091, type: 3}
+  - {fileID: 1899090044328652765, guid: af6a641016da1e34594f07e2b58e7f57, type: 3}
+  hatRandom:
+  - {fileID: 1863667912023999012, guid: 99174353919704344b03fe4957685605, type: 3}
+  - {fileID: 1863667912023999012, guid: a01d33244958eff49bf53a1f89ab0c49, type: 3}
 --- !u!1 &45237734
 GameObject:
   m_ObjectHideFlags: 0

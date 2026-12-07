@@ -10,12 +10,13 @@ public class GuideBook : MonoBehaviour
     [SerializeField] GameObject[] mouthRandom;
     [SerializeField] GameObject[] hatRandom;
 
-    public string eyeLeftWrong;
-    public string eyeRightWrong;
-    public string earLeftWrong;
-    public string earRightWrong;
-    public string mouthWrong;
-    public string hatWrong;
+    [Header("Current Wrong Body Parts")]
+    public GameObject eyeLeftWrong;
+    public GameObject eyeRightWrong;
+    public GameObject earLeftWrong;
+    public GameObject earRightWrong;
+    public GameObject mouthWrong;
+    public GameObject hatWrong;
 
     void Start()
     {
@@ -24,14 +25,14 @@ public class GuideBook : MonoBehaviour
 
     public void RandomiseBodyParts()
     {
-        eyeLeftWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
-        eyeRightWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
+        eyeLeftWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
+        eyeRightWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
 
-        earLeftWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
-        earRightWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
+        earLeftWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
+        earRightWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
 
-        mouthWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
+        mouthWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
 
-        hatWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)].ToString();
+        hatWrong = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
     }
 }

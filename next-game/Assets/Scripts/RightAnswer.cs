@@ -2,16 +2,11 @@ using UnityEngine;
 
 public class RightAnswer : MonoBehaviour
 {
+    [SerializeField] Worker currentWorker;
     [SerializeField] GameObject guideBook;
 
-    void Start()
+    public void SetCurrentWorker(Worker worker)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        currentWorker = worker;
     }
 }

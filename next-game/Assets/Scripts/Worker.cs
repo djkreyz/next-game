@@ -18,27 +18,35 @@ public class Worker : MonoBehaviour
     [SerializeField] GameObject[] mouthRandom;
     [SerializeField] GameObject[] hatRandom;
 
+    [Header("Current Body Parts")]
+    public GameObject eyeLeftCurrent;
+    public GameObject eyeRightCurrent;
+    public GameObject earLeftCurrent;
+    public GameObject earRightCurrent;
+    public GameObject mouthCurrent;
+    public GameObject hatCurrent;
+
     void Start()
     {
         RandomiseBodyParts();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void RandomiseBodyParts()
     {
-        Instantiate(eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)], eyeLeft);
-        Instantiate(eyeRightRandom[Random.Range(0, eyeRightRandom.Length)], eyeRight);
+        eyeLeftCurrent = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
+        Instantiate(eyeLeftCurrent, eyeLeft);
+        eyeRightCurrent = eyeRightRandom[Random.Range(0, eyeRightRandom.Length)];
+        Instantiate(eyeRightCurrent, eyeRight);
 
-        Instantiate(earLeftRandom[Random.Range(0, earLeftRandom.Length)], earLeft);
-        Instantiate(earRightRandom[Random.Range(0, earRightRandom.Length)], earRight);
+        earLeftCurrent = earLeftRandom[Random.Range(0, earLeftRandom.Length)];
+        Instantiate(earLeftCurrent, earLeft);
+        earRightCurrent = earRightRandom[Random.Range(0, earRightRandom.Length)];
+        Instantiate(earRightCurrent, earRight);
 
-        Instantiate(mouthRandom[Random.Range(0, mouthRandom.Length)], mouth);
+        mouthCurrent = mouthRandom[Random.Range(0, mouthRandom.Length)];
+        Instantiate(mouthCurrent, mouth);
 
-        Instantiate(hatRandom[Random.Range(0, hatRandom.Length)], hat);
+        hatCurrent = hatRandom[Random.Range(0, hatRandom.Length)];
+        Instantiate(hatCurrent, hat);
     }
 }

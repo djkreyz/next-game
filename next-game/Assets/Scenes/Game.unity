@@ -167,28 +167,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28aaf62a0c7bb944e9a8218337e5b1cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuideBook
-  eyeLeftRandom:
-  - {fileID: 2036309994789789584, guid: eb578cbe51199d849a03174eda9ed0bd, type: 3}
-  - {fileID: 2036309994789789584, guid: 1b6884e1c92760445af2540a51e382c5, type: 3}
-  eyeRightRandom:
-  - {fileID: 2036309994789789584, guid: eb578cbe51199d849a03174eda9ed0bd, type: 3}
-  - {fileID: 2036309994789789584, guid: 1b6884e1c92760445af2540a51e382c5, type: 3}
-  earLeftRandom:
-  - {fileID: 1588824516524606530, guid: e6c40e2014c4e3f41b773c448de84eec, type: 3}
-  - {fileID: 1588824516524606530, guid: 25612cd11ae0d304783bcd824a6eb549, type: 3}
-  earRightRandom:
-  - {fileID: 1588824516524606530, guid: e6c40e2014c4e3f41b773c448de84eec, type: 3}
-  - {fileID: 1588824516524606530, guid: 25612cd11ae0d304783bcd824a6eb549, type: 3}
+  eyesRandom:
+  - {fileID: 6276634283687193500, guid: 3393d98a6623e9442a1f473c9bf088e5, type: 3}
+  - {fileID: 8348819882082565495, guid: db1ccd7b3f75eb042a4e89233037d106, type: 3}
+  - {fileID: 40953185740741979, guid: a75e0c7a1786eca4c946307a2b9fe895, type: 3}
+  earsRandom:
+  - {fileID: 2240560346848316688, guid: 25612cd11ae0d304783bcd824a6eb549, type: 3}
+  - {fileID: 5110023945824919853, guid: abd75f898dfbb9949bb712e3cdd260b5, type: 3}
+  browsRandom:
+  - {fileID: 7539622969920946063, guid: 4cddc7087483e3349af656ee31767128, type: 3}
+  - {fileID: 1061615055022406786, guid: 60f6a0e1f81fba845b94e80705c86cb3, type: 3}
+  - {fileID: 5844594864671718807, guid: 02df74e4932994f4d935870803e53ce0, type: 3}
   mouthRandom:
-  - {fileID: 1899090044328652765, guid: 0c56a00f5d033fd47a86047db9ce7091, type: 3}
-  - {fileID: 1899090044328652765, guid: af6a641016da1e34594f07e2b58e7f57, type: 3}
+  - {fileID: 7231480280700822855, guid: af6a641016da1e34594f07e2b58e7f57, type: 3}
+  - {fileID: 3904130304129688093, guid: c731441738167d04a9f40e45b897af7c, type: 3}
+  - {fileID: 7783985605113785862, guid: 73413ac248bfbcf439ba0050f8079fea, type: 3}
+  - {fileID: 4620814515820727683, guid: 0f58f8bbe584b444b8fe910687cb11cd, type: 3}
   hatRandom:
-  - {fileID: 1863667912023999012, guid: 99174353919704344b03fe4957685605, type: 3}
-  - {fileID: 1863667912023999012, guid: a01d33244958eff49bf53a1f89ab0c49, type: 3}
-  eyeLeftWrong: {fileID: 0}
-  eyeRightWrong: {fileID: 0}
-  earLeftWrong: {fileID: 0}
-  earRightWrong: {fileID: 0}
+  - {fileID: 532505349492439757, guid: d41e157861c1b89449742eae1cda61ba, type: 3}
+  - {fileID: 2552372783765148283, guid: ffb781dc89ed5ba41ae713eabaece3c6, type: 3}
+  - {fileID: 3719476475173339946, guid: 2f5b59d24db8e394683aa48eb3749ab1, type: 3}
+  eyesWrong: {fileID: 0}
+  earsWrong: {fileID: 0}
+  browsWrong: {fileID: 0}
   mouthWrong: {fileID: 0}
   hatWrong: {fileID: 0}
 --- !u!114 &15991629
@@ -1322,7 +1323,7 @@ Transform:
   m_GameObject: {fileID: 861464575}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.26, z: -5.32}
+  m_LocalPosition: {x: 0, y: 1.09, z: -6.53}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

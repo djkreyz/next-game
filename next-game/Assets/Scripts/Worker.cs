@@ -3,26 +3,23 @@ using UnityEngine;
 public class Worker : MonoBehaviour
 {
     [Header("Body Transforms")]
-    [SerializeField] Transform eyeLeft;
-    [SerializeField] Transform eyeRight;
-    [SerializeField] Transform earLeft;
-    [SerializeField] Transform earRight;
+    [SerializeField] Transform eyes;
+    [SerializeField] Transform ears;
+    [SerializeField] Transform brows;
     [SerializeField] Transform mouth;
     [SerializeField] Transform hat;
 
     [Header("Body Parts")]
-    [SerializeField] GameObject[] eyeLeftRandom;
-    [SerializeField] GameObject[] eyeRightRandom;
-    [SerializeField] GameObject[] earLeftRandom;
-    [SerializeField] GameObject[] earRightRandom;
+    [SerializeField] GameObject[] eyesRandom;
+    [SerializeField] GameObject[] earsRandom;
+    [SerializeField] GameObject[] browsRandom;
     [SerializeField] GameObject[] mouthRandom;
     [SerializeField] GameObject[] hatRandom;
 
     [Header("Current Body Parts")]
-    public GameObject eyeLeftCurrent;
-    public GameObject eyeRightCurrent;
-    public GameObject earLeftCurrent;
-    public GameObject earRightCurrent;
+    public GameObject eyesCurrent;
+    public GameObject earsCurrent;
+    public GameObject browsCurrent;
     public GameObject mouthCurrent;
     public GameObject hatCurrent;
 
@@ -33,20 +30,19 @@ public class Worker : MonoBehaviour
 
     private void RandomiseBodyParts()
     {
-        eyeLeftCurrent = eyeLeftRandom[Random.Range(0, eyeLeftRandom.Length)];
-        Instantiate(eyeLeftCurrent, eyeLeft);
-        eyeRightCurrent = eyeRightRandom[Random.Range(0, eyeRightRandom.Length)];
-        Instantiate(eyeRightCurrent, eyeRight);
+        eyesCurrent = eyesRandom[Random.Range(0, eyesRandom.Length)];
+        Instantiate(eyesCurrent, eyes);
 
-        earLeftCurrent = earLeftRandom[Random.Range(0, earLeftRandom.Length)];
-        Instantiate(earLeftCurrent, earLeft);
-        earRightCurrent = earRightRandom[Random.Range(0, earRightRandom.Length)];
-        Instantiate(earRightCurrent, earRight);
+        earsCurrent = earsRandom[Random.Range(0, earsRandom.Length)];
+        Instantiate(earsCurrent, ears);
 
         mouthCurrent = mouthRandom[Random.Range(0, mouthRandom.Length)];
         Instantiate(mouthCurrent, mouth);
 
         hatCurrent = hatRandom[Random.Range(0, hatRandom.Length)];
         Instantiate(hatCurrent, hat);
+
+        browsCurrent = browsRandom[Random.Range(0, browsRandom.Length)];
+        Instantiate(browsCurrent, brows);
     }
 }

@@ -278,7 +278,11 @@ PrefabInstance:
     - target: {fileID: 6183683176520309348, guid: 55b9b69e02285154697aee4094d54ab0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: d60daccbddb8670429d8e53cad4b8e5a, type: 2}
+      objectReference: {fileID: 2100000, guid: c68c608032c17394185718c62c6abf4c, type: 2}
+    - target: {fileID: 6830009247297473527, guid: 55b9b69e02285154697aee4094d54ab0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4499f1f676ba2e746979c43ee345f29d, type: 2}
     - target: {fileID: 7800565603452864246, guid: 55b9b69e02285154697aee4094d54ab0, type: 3}
       propertyPath: m_Name
       value: chelik
@@ -323,6 +327,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8316457974828056025, guid: 55b9b69e02285154697aee4094d54ab0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4499f1f676ba2e746979c43ee345f29d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

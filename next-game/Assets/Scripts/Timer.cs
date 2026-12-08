@@ -5,7 +5,7 @@ public class Timer : MonoBehaviour
 {
     [Header("Timer")]
     [SerializeField] TextMeshProUGUI timerText;
-    [SerializeField] float currentTime = 60;
+    [SerializeField] float currentTime;
     [SerializeField] SceneLoader sceneLoader;
 
     float endTime;
@@ -13,6 +13,7 @@ public class Timer : MonoBehaviour
 
     private void Awake()
     {
+        currentTime = Random.Range(10,25);
         endTime = Time.time + currentTime;
     }
 

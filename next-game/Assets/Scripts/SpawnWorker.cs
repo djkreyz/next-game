@@ -1,7 +1,5 @@
-using ExternPropertyAttributes;
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 using TMPro;
 
 public class SpawnWorker : MonoBehaviour
@@ -10,7 +8,8 @@ public class SpawnWorker : MonoBehaviour
     [SerializeField] Transform spawnPoint;
     [SerializeField] Worker workerPrefab;
     [SerializeField] RightAnswer rightAnswer;
-    [SerializeField] float deathDelay = 0.6f;
+    [SerializeField, Min(0.01f)] float fallTime = 0.65f;
+    [SerializeField, Min(0.01f)] float exitTime = 0.85f;
 
     [Header("Score")]
     [SerializeField] int score = 0;
@@ -26,17 +25,19 @@ public class SpawnWorker : MonoBehaviour
 
     void Start()
     {
-        scoreToWin = Random.Range(3,10);
+        scoreToWin = Random.Range(10, 14);
         UpdateScoreText();
-        SpawnNextWorker();
+        StartCoroutine(SpawnNextWorker());
     }
 
-    public void OnDecision(bool isCorrect)
+    public void OnDecision(bool approved)
     {
         if (isChangingWorker || currentWorker == null || !timer.CanPlay())
-        return;
+            return;
 
         isChangingWorker = true;
+        rightAnswer.CompareBodyParts();
+        bool isCorrect = approved != rightAnswer.whatIsRightAnswer;
 
         if (isCorrect)
         {
@@ -49,13 +50,15 @@ public class SpawnWorker : MonoBehaviour
 
         UpdateScoreText();
 
+        Vector3 exitOffset = approved ? Vector3.left * 10f : Vector3.down * 5f;
+        IEnumerator exit = MoveWorker(currentWorker.transform.position + exitOffset, exitTime);
         if (score >= scoreToWin)
         {
-            timer.Win();
+            StartCoroutine(timer.WinAfter(exit));
             return;
         }
 
-        StartCoroutine(ReplaceWorker());
+        StartCoroutine(ReplaceWorker(exit));
     }
 
     private void UpdateScoreText()
@@ -63,24 +66,39 @@ public class SpawnWorker : MonoBehaviour
         scoreText.text = $"{score} / {scoreToWin}";
     }
 
-    private void SpawnNextWorker()
+    private IEnumerator SpawnNextWorker()
     {
-        currentWorker = Instantiate(workerPrefab, spawnPoint.position, spawnPoint.rotation);
+        isChangingWorker = true;
+        Vector3 start = spawnPoint.position + Vector3.up * 5f;
+        currentWorker = Instantiate(workerPrefab, start, spawnPoint.rotation);
         rightAnswer.SetCurrentWorker(currentWorker);
+        yield return MoveWorker(spawnPoint.position, fallTime);
+        isChangingWorker = false;
     }
 
-    private IEnumerator ReplaceWorker()
+    private IEnumerator ReplaceWorker(IEnumerator exit)
     {
-        //add animation here
-        yield return new WaitForSeconds(deathDelay);
-
-        if (!timer.CanPlay())
-        yield break;
-
+        yield return exit;
         Destroy(currentWorker.gameObject);
-        SpawnNextWorker();
 
-        yield return null;
-        isChangingWorker = false;
+        if (timer.CanPlay())
+            yield return SpawnNextWorker();
+    }
+
+    private IEnumerator MoveWorker(Vector3 target, float duration)
+    {
+        Transform worker = currentWorker.transform;
+        Vector3 start = worker.position;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            worker.position = Vector3.Lerp(start, target, t * t);
+            yield return null;
+        }
+
+        worker.position = target;
     }
 }

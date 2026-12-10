@@ -252,11 +252,12 @@ MonoBehaviour:
   spawnPoint: {fileID: 861464576}
   workerPrefab: {fileID: 7957669378753386928, guid: ed2381f9406c54446b6c701dc30420ea, type: 3}
   rightAnswer: {fileID: 15991629}
-  deathDelay: 0
+  fallTime: 0.65
+  exitTime: 0.85
   score: 0
   pointsForCorrect: 1
   pointsForIncorrect: 1
-  scoreToWin: 5
+  scoreToWin: 10
   scoreText: {fileID: 244827950}
   timer: {fileID: 15991631}
 --- !u!114 &15991631
@@ -789,7 +790,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7cfea452e573274f834f28809c13a24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YesButton
-  rightAnswer: {fileID: 15991629}
   spawnWorker: {fileID: 15991630}
 --- !u!1 &330585543
 GameObject:
@@ -1891,7 +1891,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00664077f25805948b279434e5dd0184, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoButton
-  rightAnswer: {fileID: 15991629}
   spawnWorker: {fileID: 15991630}
 --- !u!1 &1534637435
 GameObject:

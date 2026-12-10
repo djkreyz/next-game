@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -36,12 +37,13 @@ public class Timer : MonoBehaviour
         return !roundFinished && Time.time < endTime;
     }
 
-    public void Win()
+    public IEnumerator WinAfter(IEnumerator exitAnimation)
     {
         if (!CanPlay())
-        return;
+            yield break;
 
         roundFinished = true;
+        yield return exitAnimation;
         sceneLoader.LoadWin();
     }
 }

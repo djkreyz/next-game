@@ -15,10 +15,10 @@ public class RightAnswer : MonoBehaviour
     public void CompareBodyParts()
     {
         whatIsRightAnswer =
-            currentWorker.eyesCurrent == guideBook.eyesWrong ||
-            currentWorker.earsCurrent == guideBook.earsWrong ||
-            currentWorker.browsCurrent == guideBook.browsWrong ||
-            currentWorker.mouthCurrent == guideBook.mouthWrong ||
-            currentWorker.hatCurrent == guideBook.hatWrong;
+            currentWorker.eyesCurrent == guideBook.eyesWrong.prefab ||
+            currentWorker.earsCurrent == guideBook.earsWrong.prefab ||
+            currentWorker.browsCurrent == guideBook.browsWrong.prefab ||
+            currentWorker.mouthCurrent == guideBook.mouthWrong.prefab ||
+            currentWorker.hatCurrent == guideBook.hatWrong.prefab;
     }
 }

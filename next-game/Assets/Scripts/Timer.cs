@@ -13,7 +13,6 @@ public class Timer : MonoBehaviour
 
     private void Awake()
     {
-        currentTime = Random.Range(10,25);
         endTime = Time.time + currentTime;
     }
 

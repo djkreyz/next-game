@@ -39,16 +39,9 @@ public class SpawnWorker : MonoBehaviour
         rightAnswer.CompareBodyParts();
         bool isCorrect = approved != rightAnswer.whatIsRightAnswer;
 
-        if (isCorrect)
-        {
-            score += pointsForCorrect;
-        }
-        else
-        {
-            score = Mathf.Max(0, score - pointsForIncorrect);
-        }
-
-        UpdateScoreText();
+        int points = isCorrect ? pointsForCorrect : -pointsForIncorrect;
+        score = Mathf.Max(0, score + points);
+        StartCoroutine(FlyPointsToScore(points));
 
         Vector3 exitOffset = approved ? Vector3.left * 10f : Vector3.down * 5f;
         IEnumerator exit = MoveWorker(currentWorker.transform.position + exitOffset, exitTime);
@@ -64,6 +57,32 @@ public class SpawnWorker : MonoBehaviour
     private void UpdateScoreText()
     {
         scoreText.text = $"{score} / {scoreToWin}";
+    }
+
+    private IEnumerator FlyPointsToScore(int points)
+    {
+        TextMeshProUGUI popup = Instantiate(scoreText, scoreText.transform.parent);
+        popup.text = points > 0 ? "+" + points : points.ToString();
+        popup.color = points > 0 ? scoreText.color : new Color32(237, 80, 80, 255);
+        popup.margin = Vector4.zero;
+        popup.raycastTarget = false;
+
+        RectTransform canvas = (RectTransform)scoreText.canvas.transform;
+        Vector3 start = canvas.TransformPoint(canvas.rect.center);
+        Vector3 target = scoreText.rectTransform.TransformPoint(scoreText.textBounds.center);
+        float duration = Mathf.Min(0.65f, exitTime);
+
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+        {
+            float t = elapsed / duration;
+            popup.rectTransform.position = Vector3.Lerp(start, target, t * t);
+            popup.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, 0.6f, t);
+            yield return null;
+        }
+
+        popup.rectTransform.position = target;
+        UpdateScoreText();
+        Destroy(popup.gameObject);
     }
 
     private IEnumerator SpawnNextWorker()

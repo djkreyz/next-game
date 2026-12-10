@@ -167,6 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28aaf62a0c7bb944e9a8218337e5b1cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuideBook
+  forbiddenTraitCount: 3
   eyesRandom:
   - prefab: {fileID: 6276634283687193500, guid: 3393d98a6623e9442a1f473c9bf088e5, type: 3}
     description: Narrow white bands across purple eyes
@@ -202,21 +203,6 @@ MonoBehaviour:
     description: A tall, boxy hairstyle
   - prefab: {fileID: 3719476475173339946, guid: 2f5b59d24db8e394683aa48eb3749ab1, type: 3}
     description: A low, wide hairstyle
-  eyesWrong:
-    prefab: {fileID: 0}
-    description: 
-  earsWrong:
-    prefab: {fileID: 0}
-    description: 
-  browsWrong:
-    prefab: {fileID: 0}
-    description: 
-  mouthWrong:
-    prefab: {fileID: 0}
-    description: 
-  hatWrong:
-    prefab: {fileID: 0}
-    description: 
   bookPanel: {fileID: 2063100020}
   bookText: {fileID: 2063100063}
   bookButton: {fileID: 2063100004}
@@ -257,7 +243,8 @@ MonoBehaviour:
   score: 0
   pointsForCorrect: 1
   pointsForIncorrect: 1
-  scoreToWin: 10
+  minScoreToWin: 5
+  maxScoreToWin: 7
   scoreText: {fileID: 244827950}
   timer: {fileID: 15991631}
 --- !u!114 &15991631

@@ -14,11 +14,6 @@ public class RightAnswer : MonoBehaviour
 
     public void CompareBodyParts()
     {
-        whatIsRightAnswer =
-            currentWorker.eyesCurrent == guideBook.eyesWrong.prefab ||
-            currentWorker.earsCurrent == guideBook.earsWrong.prefab ||
-            currentWorker.browsCurrent == guideBook.browsWrong.prefab ||
-            currentWorker.mouthCurrent == guideBook.mouthWrong.prefab ||
-            currentWorker.hatCurrent == guideBook.hatWrong.prefab;
+        whatIsRightAnswer = guideBook.HasForbiddenTrait(currentWorker);
     }
 }

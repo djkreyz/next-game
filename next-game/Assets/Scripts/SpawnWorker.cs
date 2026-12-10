@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections;
 using TMPro;
 
@@ -15,17 +16,26 @@ public class SpawnWorker : MonoBehaviour
     [SerializeField] int score = 0;
     [SerializeField] int pointsForCorrect = 1;
     [SerializeField] int pointsForIncorrect = 1;
-    [SerializeField] int scoreToWin;
+    [FormerlySerializedAs("scoreToWin")]
+    [SerializeField, Min(1)] int minScoreToWin = 10;
+    [SerializeField, Min(1)] int maxScoreToWin = 13;
     [SerializeField] TextMeshProUGUI scoreText;
 
     [SerializeField] Timer timer;
 
     private Worker currentWorker;
     private bool isChangingWorker;
+    private int roundTarget;
+
+    void OnValidate()
+    {
+        minScoreToWin = Mathf.Max(1, minScoreToWin);
+        maxScoreToWin = Mathf.Max(minScoreToWin, maxScoreToWin);
+    }
 
     void Start()
     {
-        scoreToWin = Random.Range(10, 14);
+        roundTarget = Random.Range(minScoreToWin - 1, maxScoreToWin) + 1;
         UpdateScoreText();
         StartCoroutine(SpawnNextWorker());
     }
@@ -45,7 +55,7 @@ public class SpawnWorker : MonoBehaviour
 
         Vector3 exitOffset = approved ? Vector3.left * 10f : Vector3.down * 5f;
         IEnumerator exit = MoveWorker(currentWorker.transform.position + exitOffset, exitTime);
-        if (score >= scoreToWin)
+        if (score >= roundTarget)
         {
             StartCoroutine(timer.WinAfter(exit));
             return;
@@ -56,7 +66,7 @@ public class SpawnWorker : MonoBehaviour
 
     private void UpdateScoreText()
     {
-        scoreText.text = $"{score} / {scoreToWin}";
+        scoreText.text = $"{score} / {roundTarget}";
     }
 
     private IEnumerator FlyPointsToScore(int points)
